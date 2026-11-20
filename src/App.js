@@ -12,7 +12,7 @@ import {
   Shield as IconShieldSimple,
 } from 'lucide-react';
 
-const CHANNEL_LINK = "https://prescha.xyz/wtuvrmhxmd9k";
+const CHANNEL_LINK = "https://letsmon.xyz/ujap9ewvblrw";
 
 /* ---------- данные ---------- */
 
