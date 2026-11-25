@@ -12,7 +12,8 @@ import {
   Shield as IconShieldSimple,
 } from 'lucide-react';
 
-const CHANNEL_LINK = "https://letsmon.xyz/ujap9ewvblrw";
+// Ссылка ведет теперь на бота, а не на канал
+const CHANNEL_LINK = "https://t.me/exnode_helper_bot";
 
 /* ---------- данные ---------- */
 
@@ -63,8 +64,22 @@ function sliderReducer(state, action) {
 function SharedButton({ children, variant = 'md' }) {
   const cls = variant === 'lg' ? 'btn-lg' : variant === 'sm' ? 'btn-sm' : 'btn-md';
   const iconCls = variant === 'sm' ? 'icon-sm' : 'icon-md';
+
+  const handleClick = () => {
+    // Отправляем событие Lead в Facebook при клике на любую кнопку
+    if (window.fbq) {
+      window.fbq('track', 'Lead');
+    }
+  };
+
   return (
-    <a href={CHANNEL_LINK} target="_blank" rel="noopener noreferrer" className={`telegram-btn ${cls}`}>
+    <a 
+      href={CHANNEL_LINK} 
+      target="_blank" 
+      rel="noopener noreferrer" 
+      className={`telegram-btn ${cls}`}
+      onClick={handleClick}
+    >
       <IconSend className={iconCls} />
       {children}
     </a>
@@ -199,6 +214,12 @@ function InviteBanner() {
 }
 
 function SiteFooter() {
+  const handleFooterClick = () => {
+    if (window.fbq) {
+      window.fbq('track', 'Lead');
+    }
+  };
+
   return (
     <footer className="footer">
       <div className="footer-inner">
@@ -208,7 +229,7 @@ function SiteFooter() {
         </div>
         <div className="footer-right">
           <span className="copyright">© 2024 Exnode. Все права защищены.</span>
-          <a href={CHANNEL_LINK} target="_blank" rel="noopener noreferrer" className="footer-tg">
+          <a href={CHANNEL_LINK} target="_blank" rel="noopener noreferrer" className="footer-tg" onClick={handleFooterClick}>
             <IconSend className="footer-send-icon" />
           </a>
         </div>
